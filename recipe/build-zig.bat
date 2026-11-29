@@ -24,15 +24,15 @@ if %target_platform% == win-arm64 (
 )
 
 @rem build cli launcher
-%ZIG% build -Doptimize=ReleaseSmall -Dtarget=%ZIG_TARGET% -Dgui=false --prefix-exe-dir "%PREFIX%\Scripts"
+%ZIG% build -Doptimize=ReleaseSmall -Dtarget=%ZIG_TARGET% -Dgui=false --prefix-exe-dir "%PREFIX%\share\conda-launchers"
 if %ERRORLEVEL% neq 0 exit 1
 
 @rem build gui launcher
-%ZIG% build -Doptimize=ReleaseSmall -Dtarget=%ZIG_TARGET% -Dgui=true --prefix-exe-dir "%PREFIX%\Scripts"
+%ZIG% build -Doptimize=ReleaseSmall -Dtarget=%ZIG_TARGET% -Dgui=true --prefix-exe-dir "%PREFIX%\share\conda-launchers"
 if %ERRORLEVEL% neq 0 exit 1
 
 @rem install launcher scripts
-cd "%PREFIX%\Scripts"
+cd "%PREFIX%\share\conda-launchers"
 (
 echo from pathlib import Path
 
