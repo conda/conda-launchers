@@ -57,6 +57,8 @@ jobs:
             runs-on: windows-11-arm
     env:
       PYTHONUNBUFFERED: "1"
+      # Exercise compiler and install paths containing spaces when cross-compiling.
+      BUILD_OUTPUT: ${{ matrix.compiler == 'zig' && matrix.target-platform == 'win-32' && 'output/zig builds' || 'output' }}
     steps:
       - name: Checkout Source
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -81,6 +83,7 @@ jobs:
           --ignore-recipe-variants `
           --variant-config recipe\variants\${{ matrix.compiler }}.yaml `
           --target-platform ${{ matrix.target-platform }} `
+          --output-dir "$env:BUILD_OUTPUT" `
           --log-style plain `
           --skip-existing all `
           --channel conda-forge `
@@ -93,7 +96,7 @@ jobs:
         with:
           name: conda-launchers-builds-${{ matrix.compiler }}-${{ matrix.target-platform }}
           path: |
-            ./output/${{ matrix.target-platform }}/conda-launchers*.conda
+            ./${{ env.BUILD_OUTPUT }}/${{ matrix.target-platform }}/conda-launchers*.conda
 
   upload-channel:
     name: Upload to canary channel

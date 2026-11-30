@@ -49,12 +49,8 @@ outputs:
       build:
         - if: not (repackage | default(false))
           then:
-            - if: c_compiler == 'zig'
-              then:
-                - zig
-              else:
-                - ${{ compiler("c") }}
-                - ${{ stdlib("c") }}
+            - ${{ compiler("c") }}
+            - ${{ stdlib("c") }}
             - m2-patch
 
     tests:

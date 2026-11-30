@@ -23,14 +23,16 @@ if %target_platform% == win-arm64 (
     set EXE_TARGET=arm64
 )
 
-@rem TODO: replace 'zig' with '%ZIG%' from 0.15.2 onwards
+@rem Zig 0.16 cross-target wrappers lose argument quoting. Use the native
+@rem compiler directly, with build.zig selecting the target via -Dtarget.
+set "ZIG_EXE=%BUILD_PREFIX%\Library\bin\%CONDA_ZIG_BUILD%.exe"
 
 @rem build cli launcher
-zig build -Doptimize=ReleaseSmall -Dtarget=%ZIG_TARGET% -Dgui=false --prefix-exe-dir "%PREFIX%\share\conda-launchers"
+"%ZIG_EXE%" build -Doptimize=ReleaseSmall -Dtarget=%ZIG_TARGET% -Dgui=false --prefix-exe-dir "%PREFIX%\share\conda-launchers"
 if %ERRORLEVEL% neq 0 exit 1
 
 @rem build gui launcher
-zig build -Doptimize=ReleaseSmall -Dtarget=%ZIG_TARGET% -Dgui=true --prefix-exe-dir "%PREFIX%\share\conda-launchers"
+"%ZIG_EXE%" build -Doptimize=ReleaseSmall -Dtarget=%ZIG_TARGET% -Dgui=true --prefix-exe-dir "%PREFIX%\share\conda-launchers"
 if %ERRORLEVEL% neq 0 exit 1
 
 @rem install launcher scripts
